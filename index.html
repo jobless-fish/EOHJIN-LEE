@@ -317,7 +317,7 @@
   .pintro{font-size:15.5px;line-height:1.7;opacity:.85}
   .phead .gh{font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
   .pbody{flex:1;min-height:0;display:grid;grid-template-columns:390px repeat(4,1fr);gap:34px;margin-top:24px}
-  .pcol, .pfeat{display:flex;flex-direction:column;gap:11px;min-height:0}
+  .pcol, .pfeat{display:flex;flex-direction:column;gap:10px;min-height:0}
   .cv h3.grp{font-size:13px;font-weight:700;letter-spacing:.2em;opacity:.8;margin:0}
   .card{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding-bottom:11px;border-bottom:1px solid var(--line);align-items:baseline}
   .card b{font-weight:700;font-size:19px;line-height:1.3}
@@ -421,6 +421,40 @@
   .lbox .lb-prev{left:16px} .lbox .lb-next{right:16px}
   .lbox .lb-x{top:30px;right:22px;transform:none;font-size:30px}
   .lbox .lb-n{position:fixed;left:24px;top:30px;color:#f6efe2;opacity:.6;font-size:13px;letter-spacing:.1em}
+  /* NewsRom : ANDI — 마우스를 올리면 살아 있는 미리보기, 누르면 이 페이지 안의 창(앱 인 앱)으로 */
+  .card.app{cursor:pointer}
+  .card .peek{all:unset;grid-column:2;grid-row:1;justify-self:end;font-size:11.5px;font-weight:700;letter-spacing:.02em;line-height:1.55;white-space:nowrap;padding:0 9px;border:1px solid currentColor;border-radius:999px;cursor:pointer;transition:background .15s,color .15s}
+  .card.app:hover .peek, .card .peek:focus-visible{background:var(--fg);color:var(--pbg)}
+  .card .peek:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+  .peekpop{position:fixed;left:0;top:0;z-index:30;width:var(--pw,480px);pointer-events:none;background:#fffdf8;color:var(--ink);border:1.5px solid var(--ink);box-shadow:0 22px 44px -20px rgba(20,18,16,.6);opacity:0;translate:0 6px;transition:opacity .18s,translate .18s}
+  .peekpop.on{opacity:1;translate:0 0}
+  .pp-bar, .aw-bar{display:flex;align-items:center;gap:10px;border-bottom:1.5px solid var(--ink);letter-spacing:.02em}
+  .pp-bar{padding:6px 10px;font-size:12px}
+  .pp-bar small{margin-left:auto;font-size:11px;opacity:.55}
+  .pp-scr{position:relative;height:calc(var(--pw,480px) * .625);overflow:hidden;background:#efe9de}
+  .pp-scr iframe{position:absolute;left:0;top:0;width:1280px;height:800px;border:0;transform-origin:0 0;transform:scale(var(--ps,.375))}
+  .pp-scr iframe, .aw-body iframe{opacity:0;transition:opacity .35s}
+  .pp-scr iframe.ok, .aw-body iframe.ok{opacity:1}
+  .pp-wait, .aw-wait{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;letter-spacing:.04em;opacity:.5}
+  .appwin{margin:auto;padding:0;border:1.5px solid var(--ink);background:#fffdf8;color:var(--ink);width:min(1480px,calc(100vw - 56px));height:min(940px,calc(100vh - 56px));max-width:none;max-height:none;overflow:hidden;cursor:auto;box-shadow:0 30px 90px -30px rgba(0,0,0,.65)}
+  .appwin[open]{display:flex;flex-direction:column;animation:awIn .26s cubic-bezier(.2,.8,.3,1)}
+  @keyframes awIn{from{opacity:0;transform:translateY(14px) scale(.985)}}
+  .appwin::backdrop{background:rgba(20,18,16,.62)}
+  .appwin:focus{outline:none}
+  .aw-bar{flex:none;height:46px;padding:0 6px 0 16px;font-size:13px}
+  .aw-bar b{font-size:14px;font-weight:700;white-space:nowrap}
+  .aw-url{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;opacity:.5}
+  .aw-new{margin-left:auto;color:inherit;font-weight:700;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+  .aw-x{all:unset;flex:none;width:38px;height:38px;display:grid;place-items:center;font-size:26px;line-height:1;cursor:pointer;opacity:.7}
+  .aw-x:hover{opacity:1}
+  .aw-new:focus-visible, .aw-x:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  .aw-body{position:relative;flex:1;min-height:0;background:#efe9de}
+  .aw-body iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  @media (max-width:820px){
+    .appwin{width:100vw;height:100dvh;border:0}
+    .aw-url{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){ .appwin[open]{animation:none} .peekpop{transition:none} }
   .dw{cursor:zoom-in}
 
   /* 05 질문 + 90일 */
@@ -458,6 +492,7 @@
   html[lang=en] .card.big b{font-size:28px}
   html[lang=en] .card.big p{font-size:14.5px;line-height:1.65}
   html[lang=en] .pintro{font-size:14.5px}
+  html[lang=en] .phead{grid-template-columns:1fr 470px auto}   /* 영어 제목을 한 줄로: 아래 목록 자리를 넓힌다 */
   html[lang=en] .cv .route p{font-size:16px;line-height:1.7}
   html[lang=en] .card.big .fde{display:none}
   html[lang=en] .card .feat li{font-size:10.5px;padding:1px 7px}
@@ -608,7 +643,9 @@
 <article class="card"><b><span class="ko">픽셀포지</span><span class="en">Pixel Forge Studio</span></b><em><span class="live dev"><i></i><span class="ko">개발 중</span><span class="en">IN DEVELOPMENT</span></span> Web / Canvas</em>
           <p><span class="ko">Aseprite의 작업 흐름을 따르는 웹 기반 픽셀아트 에디터입니다. 설치 없이 브라우저에서 바로 쓸 수 있도록 개발하고 있습니다.</span><span class="en">A web-based pixel-art editor that follows the Aseprite workflow, built to run in the browser with no install. Currently in development.</span></p><span class="fde"><span class="ko"><i>현장</i>픽셀아트 작업자 <u>▶</u> <i>문제</i>설치형 도구의 진입 장벽 <u>▶</u> <i>상태</i>개발 중</span><span class="en"><i>Field</i>Pixel artists <u>▶</u> <i>Problem</i>The barrier of installed tools <u>▶</u> <i>Status</i>In development</span></span></article>
 <article class="card"><b><span class="ko">디스코드 봇 제작</span><span class="en">Discord bots</span></b><em><span class="live"><i></i>LIVE</span> Python / discord.py</em>
-          <p><span class="ko">게임 커뮤니티와 수업 디스코드 서버에서 운영 중인 봇입니다. 사용자 요청이 생길 때마다 기능을 하나씩 붙여 가며 키웠습니다.</span><span class="en">Bots running on a game community server and a class server. I grew them one feature at a time as users asked.</span></p><ul class="feat"><li><span class="ko">서버 현황</span><span class="en">Server status</span></li><li><span class="ko">미니게임</span><span class="en">Mini-games</span></li><li><span class="ko">스케줄링 기반 자동 크롤링</span><span class="en">Scheduled crawling</span></li><li><span class="ko">참여형 시스템</span><span class="en">Participation system</span></li><li><span class="ko">서버 안내와 FAQ</span><span class="en">Server guide and FAQ</span></li></ul><span class="fde"><span class="ko"><i>현장</i>디스코드 커뮤니티 <u>▶</u> <i>문제</i>공지와 정보가 대화 속에 묻힘 <u>▶</u> <i>결과</i>서버에 상주하는 운영 봇</span><span class="en"><i>Field</i>Discord communities <u>▶</u> <i>Problem</i>Notices and info buried in chat <u>▶</u> <i>Result</i>Resident ops bots</span></span></article></div><div class="pcol"><h3 class="grp"><span class="ko">웹</span><span class="en">Websites</span></h3><article class="card"><b><span class="ko">심심한책방</span><span class="en">Simsimhan Bookstore</span></b><em><span class="live"><i></i>LIVE</span> JS / Cloudflare Workers</em><a class="lk" href="https://jobless-fish.github.io/simsimbooks/" target="_blank" rel="noopener">simsimbooks ↗</a>
+          <p><span class="ko">게임 커뮤니티와 수업 디스코드 서버에서 운영 중인 봇입니다. 사용자 요청이 생길 때마다 기능을 하나씩 붙여 가며 키웠습니다.</span><span class="en">Bots running on a game community server and a class server. I grew them one feature at a time as users asked.</span></p><ul class="feat"><li><span class="ko">서버 현황</span><span class="en">Server status</span></li><li><span class="ko">미니게임</span><span class="en">Mini-games</span></li><li><span class="ko">스케줄링 기반 자동 크롤링</span><span class="en">Scheduled crawling</span></li><li><span class="ko">참여형 시스템</span><span class="en">Participation system</span></li><li><span class="ko">서버 안내와 FAQ</span><span class="en">Server guide and FAQ</span></li></ul><span class="fde"><span class="ko"><i>현장</i>디스코드 커뮤니티 <u>▶</u> <i>문제</i>공지와 정보가 대화 속에 묻힘 <u>▶</u> <i>결과</i>서버에 상주하는 운영 봇</span><span class="en"><i>Field</i>Discord communities <u>▶</u> <i>Problem</i>Notices and info buried in chat <u>▶</u> <i>Result</i>Resident ops bots</span></span></article></div><div class="pcol"><h3 class="grp"><span class="ko">웹</span><span class="en">Websites</span></h3><article class="card app"><b>NewsRom : ANDI</b><button class="lk peek" type="button" aria-haspopup="dialog"><span class="ko">▶ 미리보기</span><span class="en">▶ Preview</span></button><em><span class="live"><i></i>LIVE</span> Python / SQLite / Three.js / Claude</em><a class="lk" href="https://news.viewops-team.duckdns.org/" target="_blank" rel="noopener">news.viewops-team.duckdns.org ↗</a><a class="lk" href="https://github.com/jobless-fish/news-radar" target="_blank" rel="noopener">github.com/jobless-fish/news-radar ↗</a>
+          <p><span class="ko">국내 언론사 13곳의 RSS를 2~5분마다 모아, 여러 언론사가 한꺼번에 다루기 시작한 사건을 실시간 이슈로 잡아내는 대시보드입니다. 화면은 1분마다 새로 만들고, 3D 앵커 앤디가 기사 제목만 보고 쓴 AI 브리핑을 전합니다.</span><span class="en">A dashboard that gathers RSS from 13 Korean news outlets every 2–5 minutes and catches, in real time, the stories many outlets start covering at once. The page rebuilds every minute, and ANDI, a 3D anchor, delivers an AI briefing written from headlines alone.</span></p><span class="fde"><span class="ko"><i>현장</i>쏟아지는 국내 뉴스 <u>▶</u> <i>문제</i>지금 무엇이 화두인지 한눈에 보이지 않음 <u>▶</u> <i>결과</i>1분마다 바뀌는 이슈 대시보드와 AI 앵커</span><span class="en"><i>Field</i>A daily flood of Korean news <u>▶</u> <i>Problem</i>No quick way to see what matters right now <u>▶</u> <i>Result</i>A live issue dashboard with an AI anchor, refreshed every minute</span></span></article>
+<article class="card"><b><span class="ko">심심한책방</span><span class="en">Simsimhan Bookstore</span></b><em><span class="live"><i></i>LIVE</span> JS / Cloudflare Workers</em><a class="lk" href="https://jobless-fish.github.io/simsimbooks/" target="_blank" rel="noopener">simsimbooks ↗</a>
           <p><span class="ko">제천 산골마을에서 작가 부부가 운영하는 예약제 책방의 웹사이트입니다. 행사 소식을 책방에서 직접 올리고 관리할 수 있도록 로그인 기반 관리 화면과 API를 함께 만들었습니다.</span><span class="en">The website of a reservation-only bookstore run by two writers in a mountain village. I also built a login-based admin screen and API so the bookstore can post and manage events on its own.</span></p><span class="fde"><span class="ko"><i>현장</i>작가 부부의 산골 책방 <u>▶</u> <i>문제</i>행사를 올릴 때마다 개발자가 필요함 <u>▶</u> <i>결과</i>책방이 직접 쓰는 관리 화면</span><span class="en"><i>Field</i>A writers’ bookstore in the hills <u>▶</u> <i>Problem</i>Needing a developer for every event post <u>▶</u> <i>Result</i>An admin screen the owners run</span></span></article>
 <article class="card"><b><span class="ko">벨레포토그라피엔</span><span class="en">Welle Fotografien</span></b><em><span class="live"><i></i>LIVE</span> Static / GitHub Pages</em><a class="lk" href="https://new.wellefotografien.com/" target="_blank" rel="noopener">new.wellefotografien.com ↗</a>
           <p><span class="ko">웨딩 스냅 스튜디오의 웹사이트를 웹빌더에서 직접 관리할 수 있는 정적 사이트로 옮기고 있습니다. 앨범 12개를 새 구조로 이전했습니다.</span><span class="en">Moving a wedding-snap studio’s website off a site builder into a static site the studio can maintain. Twelve albums have been migrated.</span></p><span class="fde"><span class="ko"><i>현장</i>웨딩 스냅 스튜디오 <u>▶</u> <i>문제</i>빌더에 묶여 느려진 수정 <u>▶</u> <i>결과</i>직접 관리하는 사이트로 이전</span><span class="en"><i>Field</i>A wedding-snap studio <u>▶</u> <i>Problem</i>Slow edits locked into a builder <u>▶</u> <i>Result</i>Migrated to a site they maintain</span></span></article><article class="card"><b><span class="ko">SQL 실무 실습실</span><span class="en">SQL practice lab</span></b><em><span class="live"><i></i>LIVE</span> SQL</em><a class="lk" href="https://jobless-fish.github.io/sql-homework/" target="_blank" rel="noopener">sql-homework ↗</a>
@@ -1102,6 +1139,100 @@ addEventListener('keydown', e => {
   e.preventDefault(); e.stopImmediatePropagation();
 }, true);
 addEventListener('wheel', e => { if (lbK >= 0) e.stopImmediatePropagation(); }, { capture: true, passive: true });
+
+/* ================= NewsRom : ANDI: 올리면 미리보기, 누르면 페이지 안의 창으로 =================
+   대시보드 서버가 CSP frame-ancestors로 이 사이트(jobless-fish.github.io)만 iframe을 허용한다.
+   창을 닫거나 미리보기를 한동안 안 보면 iframe을 내려놓아 3D가 뒤에서 돌지 않게 한다. */
+const APP = { url: 'https://news.viewops-team.duckdns.org/', host: 'news.viewops-team.duckdns.org', name: 'NewsRom : ANDI' };
+const appCard = document.querySelector('.card.app');
+const isEn = () => document.documentElement.lang === 'en';
+function appFrame(title){
+  const f = document.createElement('iframe');
+  f.title = title;
+  f.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox');
+  f.addEventListener('load', () => f.classList.add('ok'));
+  f.src = APP.url;
+  return f;
+}
+let pop = null, popT = 0, popDrop = 0, aw = null;
+const canHover = matchMedia('(hover:hover) and (pointer:fine)');
+function popPlace(){
+  const r = appCard.getBoundingClientRect(), vw = innerWidth, vh = innerHeight;
+  const w = Math.round(Math.min(560, Math.max(340, vw * .34)));
+  pop.style.setProperty('--pw', w + 'px');
+  pop.style.setProperty('--ps', (w / 1280).toFixed(4));
+  const h = pop.offsetHeight;
+  let x = r.right + 18;
+  if (x + w > vw - 12) x = r.left - 18 - w;          // 오른쪽에 자리가 없으면 왼쪽
+  if (x < 12) return false;                           // 양쪽 다 없으면 띄우지 않음
+  pop.style.left = x + 'px';
+  pop.style.top = Math.max(12, Math.min(vh - h - 12, r.top + r.height / 2 - h / 2)) + 'px';
+  return true;
+}
+function popShow(){
+  if (aw && aw.open) return;
+  if (!pop){
+    pop = document.createElement('div'); pop.className = 'peekpop'; pop.setAttribute('aria-hidden', 'true');
+    pop.innerHTML = '<div class="pp-bar"><span class="live"><i></i>LIVE</span><b></b><small><span class="ko">눌러서 열기</span><span class="en">Click to open</span></small></div>'
+      + '<div class="pp-scr"><span class="pp-wait"><span class="ko">불러오는 중…</span><span class="en">Loading…</span></span></div>';
+    pop.querySelector('b').textContent = APP.name;
+    document.body.appendChild(pop);
+  }
+  clearTimeout(popDrop);
+  if (!popPlace()) return;
+  const scr = pop.querySelector('.pp-scr');
+  if (!scr.querySelector('iframe')){ const f = appFrame(APP.name); f.tabIndex = -1; scr.appendChild(f); }
+  pop.classList.add('on');
+}
+function popDropNow(){ clearTimeout(popDrop); const f = pop && pop.querySelector('iframe'); if (f) f.remove(); }
+function popHide(){
+  clearTimeout(popT);
+  if (!pop || !pop.classList.contains('on')) return;
+  pop.classList.remove('on');
+  clearTimeout(popDrop); popDrop = setTimeout(popDropNow, 20000);
+}
+appCard.addEventListener('pointerenter', e => {
+  if (e.pointerType !== 'mouse' || !canHover.matches) return;
+  clearTimeout(popT); popT = setTimeout(popShow, 200);
+});
+appCard.addEventListener('pointerleave', popHide);
+
+function awOpen(){
+  popHide(); popDropNow();
+  if (!aw){
+    aw = document.createElement('dialog'); aw.className = 'appwin'; aw.setAttribute('aria-labelledby', 'aw-t'); aw.tabIndex = -1;
+    aw.innerHTML = '<div class="aw-bar"><span class="live"><i></i>LIVE</span><b id="aw-t"></b><span class="aw-url"></span>'
+      + '<a class="aw-new" target="_blank" rel="noopener"><span class="ko">새 탭에서 열기</span><span class="en">Open in a new tab</span> ↗</a>'
+      + '<button class="aw-x" type="button"><span aria-hidden="true">×</span></button></div>'
+      + '<div class="aw-body"><span class="aw-wait"><span class="ko">앤디를 깨우는 중…</span><span class="en">Waking ANDI up…</span></span></div>';
+    aw.querySelector('#aw-t').textContent = APP.name;
+    aw.querySelector('.aw-url').textContent = APP.host;
+    aw.querySelector('.aw-new').href = APP.url;
+    aw.querySelector('.aw-x').addEventListener('click', awClose);
+    aw.addEventListener('click', e => { e.stopPropagation(); if (e.target === aw) awClose(); });   // 바깥(어두운 곳)을 누르면 닫기
+    aw.addEventListener('close', () => { const f = aw.querySelector('.aw-body iframe'); if (f) f.remove(); });
+    document.body.appendChild(aw);
+  }
+  aw.querySelector('.aw-x').setAttribute('aria-label', isEn() ? 'Close' : '닫기');
+  aw.querySelector('.aw-body').appendChild(appFrame(isEn() ? 'NewsRom : ANDI live dashboard' : 'NewsRom : ANDI 실시간 대시보드'));
+  hideTip();
+  aw.showModal();
+  aw.focus();          // 창 자체에 초점: Tab으로 새 탭 열기·닫기 단추, 그다음 대시보드로 들어간다
+}
+function awClose(){ if (aw && aw.open) aw.close(); }
+appCard.querySelector('.peek').addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); awOpen(); });
+appCard.addEventListener('click', e => {
+  if (EDIT_ON || e.target.closest('a')) return;      // 직접 편집할 때는 단추로만 연다
+  e.stopPropagation(); awOpen();
+});
+// 창이 열려 있는 동안에는 페이지의 휠·키(장 넘기기)를 막는다
+addEventListener('keydown', e => {
+  popHide();
+  if (!aw || !aw.open) return;
+  e.stopImmediatePropagation();
+  if (e.key === 'Escape'){ e.preventDefault(); awClose(); }
+}, true);
+addEventListener('wheel', e => { popHide(); if (aw && aw.open) e.stopImmediatePropagation(); }, { capture: true, passive: true });
 
 /* ================= 결재란: 올리면 정리표가 따라다니고, 누르면 흩어지며 아래에 정리 ================= */
 const AP = {
