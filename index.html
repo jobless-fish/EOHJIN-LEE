@@ -397,16 +397,37 @@
     .rust .dwork{grid-column:1 / -1;grid-row:2}
   }
   .dwork{padding-top:20px;border-top:1px solid var(--line)}
-  .dw-h{display:flex;align-items:baseline;gap:18px;font-size:13px;font-weight:700;letter-spacing:.2em;opacity:.85;margin-bottom:14px!important}
-  .dw-row{display:grid;grid-template-columns:repeat(14,1fr);gap:12px}
-  .dw{position:relative;display:flex;flex-direction:column;gap:6px;text-decoration:none}
+  .dw-h{display:flex;align-items:center;gap:18px;font-size:13px;font-weight:700;letter-spacing:.2em;opacity:.85;margin-bottom:8px!important}
+  /* 한 줄로 두고 옆으로 넘긴다: 머리글 오른쪽 ‹ › 단추, 트랙패드 좌우 밀기 */
+  .dw-nav{margin-left:auto;display:flex;gap:8px}
+  .dw-nav button{all:unset;box-sizing:border-box;width:48px;height:38px;display:grid;place-items:center;border:1px solid rgba(246,239,226,.5);border-radius:19px;cursor:pointer;transition:background .2s, opacity .2s}
+  .dw-nav svg{width:12px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .dw-nav button:hover{background:rgba(246,239,226,.14)}
+  .dw-nav button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+  .dw-nav button:disabled{opacity:.28;cursor:default;background:none}
+  .dw-row{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;padding:6px 0 2px}
+  .dw-row::-webkit-scrollbar{display:none}
+  .dwork.more-r .dw-row{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 90px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 90px),transparent)}
+  .dwork.more-l .dw-row{-webkit-mask-image:linear-gradient(90deg,transparent,#000 90px);mask-image:linear-gradient(90deg,transparent,#000 90px)}
+  .dwork.more-l.more-r .dw-row{-webkit-mask-image:linear-gradient(90deg,transparent,#000 90px,#000 calc(100% - 90px),transparent);mask-image:linear-gradient(90deg,transparent,#000 90px,#000 calc(100% - 90px),transparent)}
+  .dw{position:relative;flex:0 0 170px;min-width:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px;text-decoration:none}
+  html[lang=en] .dw{flex-basis:150px}
+  @media (min-width:821px){   /* 머리글·단추는 왼쪽 큰 제목 아래, 그림 줄은 경력 칸 아래에 맞춘다 */
+    .dwork{display:grid;grid-template-columns:400px minmax(0,1fr);column-gap:70px;align-items:start}
+    .dw-h{flex-direction:column;align-items:flex-start;gap:16px;margin:8px 0 0!important}
+    .dw-nav{margin-left:0}
+  }
   .dw-play{position:absolute;top:7px;right:7px;width:24px;height:24px;border-radius:50%;background:rgba(20,18,16,.62);pointer-events:none;transition:transform .25s ease}
   .dw-play::after{content:"";position:absolute;left:9px;top:7px;border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent #f6efe2}
   .dw:hover .dw-play{transform:translateY(-4px)}
   .dw img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border:1px solid rgba(246,239,226,.35);transition:transform .25s ease, box-shadow .25s ease}
   .dw:hover img{transform:translateY(-4px);box-shadow:0 10px 18px -10px rgba(0,0,0,.5)}
-  .dw > span{font-size:12px;line-height:1.35;opacity:.8}
-  @media (max-width:820px){ .dw-row{grid-template-columns:repeat(4,1fr);gap:10px} .dw > span{font-size:11px} }
+  .dw > span{font-size:13px;line-height:1.35;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  @media (max-width:820px){
+    .dw-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;overflow:visible;-webkit-mask-image:none!important;mask-image:none!important;padding:0}
+    .dw-nav{display:none}
+    .dw > span{font-size:12px;white-space:normal}
+  }
   html[lang=en] .dw img{aspect-ratio:1}
 
   /* 디자인 작업 크게 보기 */
@@ -954,6 +975,8 @@ function goTo(i){
 let acc = 0, lastW = 0, lockUntil = 0, burst = false;
 function railWheel(e){
   if (!horiz()) return;
+  // 디자인 작업 줄 위에서 좌우로 밀면(트랙패드) 그 줄만 넘기고 장은 넘기지 않는다. 위아래 휠은 평소처럼 장을 넘긴다
+  if (e.target.closest && e.target.closest('.dw-row') && Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
   if (typeof edEl !== 'undefined' && edEl) return;
   e.preventDefault();
   const now = performance.now(), gap = now - lastW; lastW = now;
@@ -977,7 +1000,7 @@ function railKey(e){
   e.preventDefault();
 }
 let sx = null;
-rail.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+rail.addEventListener('touchstart', e => { sx = e.target.closest('.dw-row') ? null : e.touches[0].clientX; }, { passive: true });   // 디자인 작업 줄을 밀 때는 장을 넘기지 않는다
 rail.addEventListener('touchend', e => {
   if (sx === null || !horiz() || mode !== 'end') return;
   const dx = e.changedTouches[0].clientX - sx; sx = null;
@@ -1179,9 +1202,43 @@ function lbShow(k){
     sm.append(a);
   }
   lbox.querySelector('.lb-n').textContent = `${lbK + 1} / ${dws.length}`;
-  lbox.classList.add('on'); lbox.scrollTop = 0; hideTip();
+  lbox.classList.add('on'); lbox.scrollTop = 0; hideTip(); dwReveal(dws[lbK]);
 }
-function lbHide(){ lbox.classList.remove('on'); lbK = -1; lbVidOff(); }
+function lbHide(){ if (lbK >= 0) dwReveal(dws[lbK]); lbox.classList.remove('on'); lbK = -1; lbVidOff(); }
+/* 디자인 작업 줄: 한 줄로 두고 옆으로 넘긴다 (‹ › 단추, 양 끝 흐림, 크게 보기에서 본 작업이 줄에 보이게) */
+const dwRow = document.querySelector('.dw-row'), dwBox = dwRow && dwRow.closest('.dwork');
+function dwReveal(a){
+  if (!dwRow || !a || dwRow.scrollWidth <= dwRow.clientWidth) return;
+  // 항목 단위로 맞춰 둬야 스냅이 엉뚱한 칸으로 반올림하지 않는다
+  const rr = dwRow.getBoundingClientRect(), ar = a.getBoundingClientRect(), k = rr.width / dwRow.clientWidth || 1;
+  const w = a.offsetWidth + 14, x = dwRow.scrollLeft, L = x + (ar.left - rr.left) / k, R = L + a.offsetWidth;
+  const max = dwRow.scrollWidth - dwRow.clientWidth;
+  if (L < x) dwRow.scrollLeft = Math.max(0, Math.floor(L / w) * w);
+  else if (R > x + dwRow.clientWidth) dwRow.scrollLeft = Math.min(max, Math.ceil((R - dwRow.clientWidth) / w) * w);
+}
+if (dwRow){
+  const nav = document.createElement('span'); nav.className = 'dw-nav';
+  nav.innerHTML = '<button type="button"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 L2 10 L10 18"/></svg></button>'
+    + '<button type="button"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2 L10 10 L2 18"/></svg></button>';
+  dwBox.querySelector('.dw-h').appendChild(nav);
+  const [bl, br] = nav.querySelectorAll('button');
+  const upd = () => {
+    const en = document.documentElement.lang === 'en', x = dwRow.scrollLeft, max = dwRow.scrollWidth - dwRow.clientWidth - 2;
+    bl.disabled = x <= 2; br.disabled = x >= max;
+    dwBox.classList.toggle('more-l', x > 2); dwBox.classList.toggle('more-r', x < max);
+    bl.setAttribute('aria-label', en ? 'Previous works' : '이전 작업'); br.setAttribute('aria-label', en ? 'More works' : '다음 작업');
+  };
+  const page = dir => {
+    const w = dwRow.querySelector('.dw').offsetWidth + 14;
+    dwRow.scrollBy({ left: dir * Math.max(w, Math.floor(dwRow.clientWidth / w) * w - w), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  };
+  bl.addEventListener('click', e => { e.stopPropagation(); page(-1); });
+  br.addEventListener('click', e => { e.stopPropagation(); page(1); });
+  dwRow.addEventListener('scroll', upd, { passive: true });
+  addEventListener('resize', upd);
+  new MutationObserver(upd).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  upd();
+}
 dws.forEach((a, k) => a.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); lbShow(k); }));
 lbox.addEventListener('click', e => {
   e.stopPropagation();
