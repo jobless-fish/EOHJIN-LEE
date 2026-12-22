@@ -347,6 +347,7 @@
   .live{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;letter-spacing:.12em;opacity:.9;vertical-align:1px}
   .live i{width:7px;height:7px;border-radius:50%;background:#7fd08a;box-shadow:0 0 0 3px rgba(127,208,138,.22);animation:livePulse 2.4s ease-in-out infinite}
   @keyframes livePulse{50%{box-shadow:0 0 0 6px rgba(127,208,138,0)}}
+  .live.demo i{background:#8fb8e0;box-shadow:0 0 0 3px rgba(143,184,224,.25);animation:none}   /* 실서비스가 아닌 시연용 */
   .live.dev i{background:#e8b04a;box-shadow:0 0 0 3px rgba(232,176,74,.22)}
 
   /* 04 원칙 */
@@ -703,7 +704,7 @@
           <p><span class="ko">AI와 대화하며 2D 게임을 만들고 배포하는 게임 제작 키트입니다. 장르 템플릿 7종, 타일셋 12종, AI 스킬 32종과 MCP 서버를 묶었습니다. 정식판은 itch.io에 배포/판매 중이며, 무료 체험판을 제공합니다.</span><span class="en">A kit for making and shipping 2D games by talking to AI: 7 genre templates, 12 tilesets, 32 AI skills, an MCP server. Sold on itch.io with a free demo.</span></p><span class="fde"><span class="ko"><i>현장</i>AI로 게임을 만들고 싶은 사람 <u>▶</u> <i>문제</i>에셋도 구조도 없이 시작하는 막막함 <u>▶</u> <i>결과</i>itch.io에서 파는 제작 키트</span><span class="en"><i>Field</i>People who want to make games with AI <u>▶</u> <i>Problem</i>Starting from nothing: no assets, no structure <u>▶</u> <i>Result</i>A kit sold on itch.io</span></span></article>
 </div><div class="pcol"><h3 class="grp"><span class="ko">데이터와 팀 프로젝트</span><span class="en">Data and team projects</span></h3><article class="card app" data-app="auction"><b>auction-radar</b><button class="lk peek" type="button" aria-haspopup="dialog"><span class="ko">▶ 미리보기</span><span class="en">▶ Preview</span></button><em><span class="live"><i></i>LIVE</span> Python / SQLite / ML / Claude</em><a class="lk" href="https://auction.viewops-team.duckdns.org/" target="_blank" rel="noopener">auction.viewops-team.duckdns.org ↗</a><a class="lk" href="https://github.com/jobless-fish/auction-radar" target="_blank" rel="noopener">github.com/jobless-fish/auction-radar ↗</a>
           <p><span class="ko">전국 공영도매시장 경매가로 식자재 값을 예측하는 시세 관제 시스템입니다.<br>다음 경매 결과가 들어오면 예측을 스스로 채점하고, 발주는 사람이 승인해야만 주문이 됩니다.</span><span class="en">A market-watch system that forecasts ingredient prices from Korea’s public wholesale auctions.<br>Forecasts score themselves against the next auction, and orders need a person’s approval.</span></p><span class="fde"><span class="ko"><i>현장</i>식자재 값에 흔들리는 식당 <u>▶</u> <i>문제</i>오른 값을 거래명세서를 받고서야 앎 <u>▶</u> <i>결과</i>경매가로 먼저 보고 사람이 승인하는 발주</span><span class="en"><i>Field</i>Restaurants at the mercy of ingredient prices <u>▶</u> <i>Problem</i>Price rises found only on the invoice <u>▶</u> <i>Result</i>Seen first in auction prices, ordered only with human approval</span></span></article>
-<article class="card app" data-app="yoyo"><b><span class="ko">요요</span><span class="en">Yoyo</span></b><button class="lk peek" type="button" aria-haspopup="dialog"><span class="ko">▶ 미리보기</span><span class="en">▶ Preview</span></button><em><span class="live"><i></i>LIVE</span> React / Node / PostgreSQL / Docker</em><a class="lk" href="https://jobless-fish.github.io/yoyo-night-econ-HT/demo.html" target="_blank" rel="noopener">yoyo-night-econ-HT/demo ↗</a><a class="lk" href="https://github.com/jobless-fish/yoyo-night-econ-HT" target="_blank" rel="noopener">github.com/jobless-fish/yoyo-night-econ-HT ↗</a>
+<article class="card app" data-app="yoyo"><b><span class="ko">요요</span><span class="en">Yoyo</span></b><button class="lk peek" type="button" aria-haspopup="dialog"><span class="ko">▶ 미리보기</span><span class="en">▶ Preview</span></button><em><span class="live demo"><i></i><span class="ko">데모</span><span class="en">DEMO</span></span> React / Node / PostgreSQL / Docker</em><a class="lk" href="https://jobless-fish.github.io/yoyo-night-econ-HT/demo.html" target="_blank" rel="noopener">yoyo-night-econ-HT/demo ↗</a><a class="lk" href="https://github.com/jobless-fish/yoyo-night-econ-HT" target="_blank" rel="noopener">github.com/jobless-fish/yoyo-night-econ-HT ↗</a>
           <p><span class="ko">밤에 비는 골목 가게의 빈 테이블과 지금 근처에 있는 손님을 잇는 매칭 웹앱입니다. 서울 야간경제 해커톤 본선 진출작입니다.<br>5인 팀의 PM을 맡아 전반적인 프론트와 데이터 흐름을 설계하고 팀원에게 일을 분배했습니다.</span><span class="en">A web app that matches empty late-night tables with guests nearby. Finalist, Seoul Night Economy Hackathon.<br>As PM of a team of five, I designed the overall frontend and data flow and assigned the work.</span></p><span class="fde"><span class="ko"><i>현장</i>밤 장사하는 골목 가게 <u>▶</u> <i>문제</i>자리는 있는데 서로 모름 <u>▶</u> <i>결과</i>지금 근처 손님과 잇는 실시간 매칭</span><span class="en"><i>Field</i>Alley shops open late <u>▶</u> <i>Problem</i>Empty tables guests never hear about <u>▶</u> <i>Result</i>Live matching with guests nearby</span></span></article>
 <article class="card"><b><span class="ko">뷰엉이 허브</span><span class="en">Viewops Hub</span></b><em><span class="live"><i></i>LIVE</span> Python / FastAPI / MCP</em>
           <p><span class="ko">각자 쓰는 AI를 MCP로 연결한 협업 허브입니다. <br>계약 변경 알림을 한 화면에서 처리하고, AI가 올린 글과 결정은 사람이 승인해야 실행됩니다.</span><span class="en">A team hub that connects each member’s own AI through MCP.<br>Contract-change alerts are handled on one screen, and AI posts and decisions run only after a person approves.</span></p><span class="fde"><span class="ko"><i>현장</i>각자 다른 AI를 쓰는 팀 <u>▶</u> <i>문제</i>흩어진 보고와 늦게 전해지는 변경 <u>▶</u> <i>결과</i>사람이 승인하는 AI 협업 허브</span><span class="en"><i>Field</i>A team where everyone uses a different AI <u>▶</u> <i>Problem</i>Scattered reports and late news of changes <u>▶</u> <i>Result</i>An AI team hub with human approval</span></span></article>
@@ -1335,7 +1336,7 @@ const APPS = {
           ko: 'auction-radar 시세 관제 화면', en: 'auction-radar market-watch dashboard', waitKo: '불러오는 중…', waitEn: 'Loading…' },
   yoyo: { url: 'https://jobless-fish.github.io/yoyo-night-econ-HT/demo.html', name: '요요', nameEn: 'Yoyo',
           ko: '요요 흐름 체험 (손님 앱 · 사장님 화면 · 도커 콘솔)', en: 'Yoyo walkthrough: guest app, owner screen and Docker console', waitKo: '불러오는 중…', waitEn: 'Loading…',
-          sandbox: 'allow-forms allow-modals' },
+          sandbox: 'allow-forms allow-modals', demo: true },
   md: { url: 'https://jobless-fish.github.io/md-editor/', name: 'MD Editor',
           ko: 'MD Editor 깃허브용 마크다운 에디터', en: 'MD Editor, a markdown editor for GitHub', waitKo: '불러오는 중…', waitEn: 'Loading…',
           sandbox: 'allow-downloads allow-forms allow-modals', allow: 'clipboard-write' },
@@ -1389,17 +1390,23 @@ function popPlace(card){
   pop.style.top = Math.max(12, Math.min(vh - h - 12, r.top + r.height / 2 - h / 2)) + 'px';
   return true;
 }
+// 창 위쪽 표시: 실제로 운영 중이면 LIVE, 시연용(app.demo)이면 데모
+function liveTag(el, app){
+  el.classList.toggle('demo', !!app.demo);
+  el.innerHTML = '<i></i>' + (app.demo ? '<span class="ko">데모</span><span class="en">DEMO</span>' : 'LIVE');
+}
 function popShow(card, app){
   if (aw && aw.open) return;
   if (!pop){
     pop = document.createElement('div'); pop.className = 'peekpop'; pop.setAttribute('aria-hidden', 'true');
-    pop.innerHTML = '<div class="pp-bar"><span class="live"><i></i>LIVE</span><b></b><small><span class="ko">눌러서 열기</span><span class="en">Click to open</span></small></div>'
+    pop.innerHTML = '<div class="pp-bar"><span class="live"></span><b></b><small><span class="ko">눌러서 열기</span><span class="en">Click to open</span></small></div>'
       + '<div class="pp-scr"><span class="pp-wait"><span class="ko">불러오는 중…</span><span class="en">Loading…</span></span></div>';
     document.body.appendChild(pop);
   }
   clearTimeout(popDrop);
   if (pop.dataset.app !== app.url){ popDropNow(); pop.dataset.app = app.url; }
   pop.querySelector('b').textContent = appName(app);
+  liveTag(pop.querySelector('.live'), app);
   if (!popPlace(card)) return;
   const scr = pop.querySelector('.pp-scr');
   if (!scr.querySelector('iframe')){ const f = appFrame(app, appName(app), true); f.tabIndex = -1; scr.appendChild(f); }
@@ -1417,7 +1424,7 @@ function awOpen(app){
   popHide(); popDropNow();
   if (!aw){
     aw = document.createElement('dialog'); aw.className = 'appwin'; aw.setAttribute('aria-labelledby', 'aw-t'); aw.tabIndex = -1;
-    aw.innerHTML = '<div class="aw-bar"><span class="live"><i></i>LIVE</span><b id="aw-t"></b><span class="aw-url"></span>'
+    aw.innerHTML = '<div class="aw-bar"><span class="live"></span><b id="aw-t"></b><span class="aw-url"></span>'
       + '<a class="aw-new" target="_blank" rel="noopener"><span class="ko">새 탭에서 열기</span><span class="en">Open in a new tab</span> ↗</a>'
       + '<button class="aw-x" type="button"><span aria-hidden="true">×</span></button></div>'
       + '<div class="aw-body"><span class="aw-wait"><span class="ko"></span><span class="en"></span></span></div>';
@@ -1428,6 +1435,7 @@ function awOpen(app){
   }
   const u = new URL(app.url);
   aw.querySelector('#aw-t').textContent = appName(app);
+  liveTag(aw.querySelector('.aw-bar .live'), app);
   aw.querySelector('.aw-url').textContent = u.host + (u.pathname === '/' ? '' : u.pathname);
   aw.querySelector('.aw-new').href = app.url;
   aw.querySelector('.aw-wait .ko').textContent = app.waitKo;
