@@ -1325,14 +1325,14 @@ addEventListener('wheel', e => { if (lbK >= 0) e.stopImmediatePropagation(); }, 
    NewsRom과 auction-radar 서버는 CSP frame-ancestors로 이 사이트(jobless-fish.github.io)만 iframe을 허용한다. 도구모음(GitHub Pages)은 막지 않는다.
    도구모음은 창 안에서 도구를 그대로 쓸 수 있게 파일 받기·클립보드 복사를 더 허용한다.
    창을 닫거나 미리보기를 한동안 안 보면 iframe을 내려놓아 3D와 1분 새로고침이 뒤에서 돌지 않게 한다.
-   auction-radar는 기관 서버가 응답하기 전까지 시세 화면이 비어 있어, 실제 Claude 해설이 보이는 해설 화면으로 연다. */
+   auction-radar는 처음 보는 사람도 흐름을 알 수 있는 첫 화면(한눈에 보기)으로 연다. */
 const APPS = {
   tools: { url: 'https://dgmoum.com/', name: '도구모음', nameEn: 'dgmoum',
           ko: '도구모음 브라우저 도구 64개', en: 'dgmoum, 64 browser tools', waitKo: '불러오는 중…', waitEn: 'Loading…',
           sandbox: 'allow-downloads allow-forms allow-modals', allow: 'clipboard-write' },
   news: { url: 'https://news.viewops-team.duckdns.org/', name: 'NewsRom : ANDI',
           ko: 'NewsRom : ANDI 실시간 대시보드', en: 'NewsRom : ANDI live dashboard', waitKo: '앤디를 깨우는 중…', waitEn: 'Waking ANDI up…' },
-  auction: { url: 'https://auction.viewops-team.duckdns.org/explain.html', name: 'auction-radar',
+  auction: { url: 'https://auction.viewops-team.duckdns.org/', name: 'auction-radar',
           ko: 'auction-radar 시세 관제 화면', en: 'auction-radar market-watch dashboard', waitKo: '불러오는 중…', waitEn: 'Loading…' },
   yoyo: { url: 'https://jobless-fish.github.io/yoyo-night-econ-HT/demo.html', name: '요요', nameEn: 'Yoyo',
           ko: '요요 흐름 체험 (손님 앱 · 사장님 화면 · 도커 콘솔)', en: 'Yoyo walkthrough: guest app, owner screen and Docker console', waitKo: '불러오는 중…', waitEn: 'Loading…',
