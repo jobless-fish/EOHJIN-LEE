@@ -1043,7 +1043,9 @@ function deskOut(){
 /* ================= 직접 편집: 더블클릭 → 수정 → 완료 = HTML 파일에 바로 저장 =================
    - 로컬 파일로 열었을 때(file://) 또는 주소 끝에 ?edit 이 있을 때만 켜짐 → 게시본을 보는 사람은 편집 불가
    - 저장: 크롬/엣지에서는 처음 한 번 이 HTML 파일을 골라 주면 그 파일에 바로 덮어씀(다음부터는 기억)
-           그 외 브라우저는 수정된 HTML을 내려받기로 저장 */
+           고른 파일은 지금 열린 파일 이름과 같아야 하고, 파일 경로마다 따로 기억함
+           (로컬 파일은 모두 한 저장소를 함께 써서, 예전에 다른 이름으로 고른 파일에 저장되던 문제를 막음)
+           그 외 브라우저는 처음 한 번 이 파일을 골라 읽은 뒤 수정본을 index.html로 내려받음 */
 const EDIT_ON = location.protocol === 'file:' || /[?&]edit\b/.test(location.search);
 const EDIT_SEL = '.cv :is(h1,h2,h3,p,th,td,li,.place,.learn,em,a,b,small,.tagline)';
 function editables(root){
@@ -1121,18 +1123,49 @@ function idb(){
 }
 async function idbGet(k){ try { const d = await idb(); return await new Promise(r => { const q = d.transaction('h').objectStore('h').get(k); q.onsuccess = () => r(q.result); q.onerror = () => r(null); }); } catch(e){ return null; } }
 async function idbSet(k, v){ try { const d = await idb(); d.transaction('h', 'readwrite').objectStore('h').put(v, k); } catch(e){} }
-let fileHandle = null;
+let fileHandle = null, srcCache = null;
+const curName = decodeURIComponent(location.pathname.split('/').pop() || '') || 'index.html';   // 지금 열린 파일 이름
+const HKEY = 'file:' + location.pathname;          // 파일 경로마다 따로 기억 (예전 키 'file'은 다른 파일일 수 있어 쓰지 않음)
+const sameName = n => !!n && n.toLowerCase() === curName.toLowerCase();
+const wrongFile = n => new Error('다른 파일(' + n + ')을 골랐습니다 · 지금 열린 ' + curName + ' 파일을 골라 주세요');
+const askPick = () => toast('처음 한 번만: 지금 열려 있는 ' + curName + ' 파일을 골라 주세요', 5000);
 async function getHandle(){
   if (fileHandle) return fileHandle;
-  const saved = await idbGet('file');
-  if (saved){
+  const saved = await idbGet(HKEY);
+  if (saved && sameName(saved.name)){
     try { if ((await saved.requestPermission({ mode: 'readwrite' })) === 'granted') return (fileHandle = saved); } catch(e){}
   }
-  toast('처음 한 번만: 지금 열려 있는 이 HTML 파일을 골라 주세요', 4000);
-  const [h] = await window.showOpenFilePicker({ types: [{ description: 'HTML', accept: { 'text/html': ['.html', '.htm'] } }], multiple: false });
+  askPick();
+  const [h] = await window.showOpenFilePicker({ startIn: 'downloads', types: [{ description: 'HTML', accept: { 'text/html': ['.html', '.htm'] } }], multiple: false });
+  if (!sameName(h.name)) throw wrongFile(h.name);
   if ((await h.requestPermission({ mode: 'readwrite' })) !== 'granted') throw new Error('권한 없음');
-  fileHandle = h; idbSet('file', h);
+  fileHandle = h; idbSet(HKEY, h);
   return h;
+}
+/* 파일에 바로 못 쓰는 브라우저: 원본 HTML 읽기 (게시본은 주소로, 로컬 파일은 한 번 골라서) */
+function pickText(){
+  return new Promise((res, rej) => {
+    const inp = document.createElement('input');
+    inp.type = 'file'; inp.accept = '.html,.htm,text/html'; inp.hidden = true;
+    const done = () => inp.remove();
+    inp.addEventListener('change', () => {
+      done();
+      const f = inp.files && inp.files[0];
+      if (!f) return rej(new DOMException('', 'AbortError'));
+      if (!sameName(f.name)) return rej(wrongFile(f.name));
+      f.text().then(res, rej);
+    });
+    inp.addEventListener('cancel', () => { done(); rej(new DOMException('', 'AbortError')); });
+    document.body.appendChild(inp); inp.click();
+  });
+}
+async function readSource(){
+  if (srcCache) return srcCache;
+  if (location.protocol !== 'file:'){
+    try { const r = await fetch(location.href, { cache: 'no-store' }); if (r.ok) return (srcCache = await r.text()); } catch(e){}
+  }
+  askPick();
+  return (srcCache = await pickText());
 }
 function applyEdits(src){
   if (!src.includes('id="rail"') || !src.includes('data:image/webp')) throw new Error('이 페이지의 HTML 파일이 아닙니다');
@@ -1147,18 +1180,20 @@ async function saveFile(){
     if (window.showOpenFilePicker){
       const h = await getHandle();
       const src = await (await h.getFile()).text();
-      const out = applyEdits(src);
+      let out;
+      try { out = applyEdits(src); } catch(e){ fileHandle = null; idbSet(HKEY, null); throw e; }   // 이름만 같은 다른 파일이면 잊고 다음에 다시 고르게
       const w = await h.createWritable(); await w.write(out); await w.close();
       edited.clear();
-      toast('저장했습니다 · ' + h.name);
+      toast('저장했습니다 · ' + h.name + (h.name.toLowerCase() === 'index.html' ? '' : ' · 저장소에 올릴 때는 이름을 index.html로'), 3600);
     } else {
-      const src = await (await fetch(location.href, { cache: 'no-store' })).text();
-      const out = applyEdits(src);
+      const src = await readSource();
+      let out;
+      try { out = applyEdits(src); } catch(e){ srcCache = null; throw e; }   // 잘못 고른 파일이면 다음에 다시 고르게
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([out], { type: 'text/html' }));
-      a.download = decodeURIComponent(location.pathname.split('/').pop() || 'index.html');
+      a.download = 'index.html';
       a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-      toast('이 브라우저는 파일에 바로 쓸 수 없어 수정본을 내려받았습니다');
+      toast('이 브라우저는 파일에 바로 못 써서 수정본을 index.html로 내려받았습니다 · 크롬·엣지는 바로 저장됩니다', 5200);
     }
   } catch(err){
     if (err && err.name === 'AbortError') toast('저장을 취소했습니다. 수정 내용은 화면에만 남아 있습니다', 3200);
