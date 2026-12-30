@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>자료 보기</title>
+<style>
+:root{--bg:#ececec;--s:#fff;--t:#1f1f1f;--t2:#525252;--b:#d5d5d5;--h:#f3f3f3;color-scheme:light}
+:root[data-theme=dark]{--bg:#1a1a1a;--s:#262626;--t:#ececec;--t2:#aeaeae;--b:#444;--h:#303030;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:var(--bg);color:var(--t);font:15px/1.6 "Pretendard Variable",Pretendard,"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",sans-serif}
+#bar{display:flex;align-items:center;gap:6px;flex:none;padding:6px 10px;background:var(--s);border-bottom:1px solid var(--b);font-size:13px;color:var(--t2)}
+#info{flex:1;min-width:0}#bar button,#tabs button{min-width:36px;min-height:34px;border:1px solid var(--b);border-radius:6px;background:var(--s);color:var(--t);font:inherit;cursor:pointer}
+#zv{min-width:44px;text-align:center}#tabs{display:flex;gap:4px;overflow-x:auto;flex:none;background:var(--s)}#tabs:not(:empty){padding:6px 10px;border-bottom:1px solid var(--b)}
+#tabs button{padding:0 12px;white-space:nowrap}#tabs button[aria-pressed=true]{background:#285388;color:#fff}
+#wrap{flex:1;min-height:0;overflow:auto}#wait{padding:40px;text-align:center;color:var(--t2)}
+.page{position:relative;margin:12px auto;background:#fff;box-shadow:0 1px 4px rgb(0 0 0/.25)}.page canvas{display:block;width:100%;height:100%}
+.textLayer{position:absolute;inset:0;overflow:clip;line-height:1;text-align:initial;opacity:1;transform-origin:0 0;z-index:2}
+.textLayer :is(span,br){color:transparent;position:absolute;white-space:pre;cursor:text;transform-origin:0 0}.textLayer ::selection{background:rgb(0 90 255/.25)}
+.docx-wrapper{background:none!important;padding:12px!important}.docx-wrapper>section.docx{color:#000;margin-bottom:12px!important}
+.sheet table{border-collapse:collapse;background:var(--s);font-size:13px}.sheet td,.sheet th{border:1px solid var(--b);padding:4px 8px;max-width:420px;white-space:pre-wrap;overflow-wrap:break-word;vertical-align:top;min-width:44px}
+.sheet td.n{text-align:right;font-variant-numeric:tabular-nums}.sheet th{background:var(--h);color:var(--t2);font-weight:500;text-align:center}.sheet thead th{position:sticky;top:0;z-index:1}.sheet tbody th{position:sticky;left:0}
+.slides{width:fit-content;margin:12px auto}.slides .pptx-preview-wrapper{background:none!important;height:auto!important;overflow:visible!important}
+.media{display:block;max-width:calc(100% - 24px);margin:12px auto}img.media{background:#fff}.media.whole,video.media{max-height:calc(100vh - 74px)}
+pre.text{margin:12px;padding:16px;background:var(--s);border:1px solid var(--b);border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}[data-kind=text] pre.text,pre.code,pre.out{font:13px/1.6 ui-monospace,Consolas,"Malgun Gothic",monospace}pre.out{border-left:4px solid #285388}
+.mdv{max-width:860px;margin:12px auto;padding:20px 24px;background:var(--s);border:1px solid var(--b);border-radius:6px;overflow-wrap:anywhere}.mdv table{border-collapse:collapse}.mdv td,.mdv th{border:1px solid var(--b);padding:6px 8px}.mdv pre{overflow:auto;background:var(--h);padding:12px}
+[data-kind=audio] .z,[data-kind=video] .z{display:none}
+</style></head>
+<body><div id="bar"><span id="info"></span><button class="z" id="zo" aria-label="작게">−</button><span class="z" id="zv">100%</span><button class="z" id="zi" aria-label="크게">+</button></div>
+<div id="tabs" role="group" aria-label="시트"></div><div id="wrap" tabindex="0" role="region" aria-label="자료 내용"><div id="wait">여는 중…</div><div id="view"></div></div>
+<script src="static/viewer.js"></script></body></html>

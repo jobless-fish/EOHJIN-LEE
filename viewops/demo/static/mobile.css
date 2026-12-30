@@ -1,0 +1,115 @@
+/* 휴대폰 화면(static/mobile.js 와 짝). body.mb = 좁은 화면(860px 이하), body.mbl = 그중 손가락으로 쓰는 기기(PC 전용 부분을 숨김).
+   글자는 13px 보다 작게 쓰지 않고, 누르는 칸은 44px(작은 버튼은 40px) 이상으로 둔다. 색은 index.html 의 토큰만 쓴다. */
+.mtop{display:none}
+body.mbl .pconly{display:none!important}
+.mbonly{display:none}body.mbl .mbonly{display:block}
+@media(max-width:860px){
+  .main{padding:0 16px calc(86px + env(safe-area-inset-bottom))}
+  /* 윗줄: 뒤로 · 화면 제목(홈은 프로젝트) · 알림 */
+  .mtop{position:sticky;top:0;z-index:15;display:flex;align-items:center;gap:6px;height:60px;margin:0 -16px 4px;padding:0 10px 0 20px;background:var(--bg)}
+  .mtop h1{flex:1;min-width:0;font-size:21px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mtop .projbox{min-width:0;margin:0}.mtop .projbox.hide{display:none}
+  /* 프로젝트 고르기: 이름과 화살표를 보이고, 그 위에 투명한 고르기 칸을 얹는다(이름 바로 옆에 화살표가 오게) */
+  .mtop .projbox:not(.hide){position:relative;display:inline-flex;align-items:center;gap:6px;flex:0 1 auto;min-height:44px;margin-right:auto;border-radius:var(--r-ctl)}
+  .mtop .projbox b{min-width:0;font-size:21px;line-height:1.3;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mtop .projbox select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+  .mtop .projbox:focus-within{outline:2px solid var(--focus);outline-offset:4px}
+  .mback,.mbell{position:relative;display:grid;place-items:center;flex:none;width:44px;height:44px;border:0;border-radius:var(--r-ctl);background:none;color:var(--text);cursor:pointer}
+  .mback{margin-left:-14px}.mback.hide{display:none}.mbell .i{width:24px;height:24px}
+  .mbell .badge{position:absolute;top:2px;right:0;min-width:20px;padding:0 5px;background:var(--danger-fill);color:#fff;font-size:13px}
+  .toppop{left:8px;right:8px!important;top:60px!important;width:auto}.toppop .small{font-size:13.5px}
+  .guestbar{display:none}
+  #gbtn,#gpanel{display:none!important}
+
+  /* 아래 막대 */
+  .side{padding:0 4px env(safe-area-inset-bottom)}
+  .nav{gap:0}
+  .nav button{min-height:64px;padding:6px 2px;gap:3px;border:0;border-radius:0;background:none;font-size:13px;font-weight:600}
+  .nav button:hover{background:none}.nav button.on{border:0;background:none;color:var(--accent);font-weight:800}
+  .nav button .ic{width:24px;height:24px}.nav button .ic .i{width:24px;height:24px}
+  .nav button .badge{position:absolute;top:5px;left:calc(50% + 5px);margin:0;min-width:20px;height:20px;padding:0 5px;line-height:20px;font-size:13px;transform:none}
+  body.mkbd .side{display:none}
+
+  /* 기존 화면의 작은 글자 올리기. 줄은 낱말 단위로 바꾼다 */
+  .main,.modal,.toppop{word-break:keep-all;overflow-wrap:anywhere}
+  .small,.task .m,.task .why,.hb-row .d,.rl,.pill,.tag,.btn.sm{font-size:14px}
+  .badge,.newdiv,.gchip small,.stchip .n,.nx .who{font-size:13px}.modal .box{padding:20px 18px}
+  .morestep>summary{display:flex;align-items:center;min-height:44px}
+  .main input:not([type=checkbox]):not([type=radio]),.main select,.main textarea,.modal input:not([type=checkbox]):not([type=radio]),.modal select,.modal textarea{font-size:16px}
+}
+/* 목록 묶음 */
+.msec{margin-top:22px}.mv>.msec:first-child{margin-top:4px}.msec h2{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 2px 8px;font-size:16px}
+.msec h2 .linkbtn{font-size:14px;font-weight:600;min-height:32px}
+.mlist{padding:0 16px}
+.mrow{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:9px 0;border:0;border-top:1px solid var(--border);background:none;color:var(--text);font:inherit;text-align:left}
+.mlist>.mrow:first-child{border-top:0}
+button.mrow,.mrowt{cursor:pointer}
+.mrow>.i,.mrowt>.i{flex:none;color:var(--text-2)}
+.mrowt{display:flex;align-items:center;gap:12px;flex:1;min-width:0;min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left}
+.mtx{flex:1;min-width:0}.mtx b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:16px;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
+.mtx small{display:block;margin-top:1px;font-size:14px;line-height:1.45;color:var(--text-2);overflow-wrap:anywhere}
+.mrow strong{flex:none;font-size:18px}.mrow .btn{flex:none}.mrow.bad>.i:first-child,.mrow.bad b,.mbad{color:var(--danger)}.mwarn{color:var(--warn);font-weight:600}
+.mval{flex:none;font-size:15px;color:var(--text-2)}
+.mempty{margin:0;padding:16px 0;color:var(--text-2);font-size:15px}.mbig{padding:64px 12px;text-align:center;line-height:1.7}
+.mnote{margin:12px 2px 0;font-size:14px;color:var(--text-2)}
+.mwide{width:100%;min-height:48px}.mwide+.mlist{margin-top:12px}
+.mhero{padding:18px;border-color:var(--accent-line)}.mhero small{display:block;font-size:14px;color:var(--text-2)}.mhero b{display:block;margin:4px 0 14px;font-size:19px;line-height:1.35;letter-spacing:-.02em}.mhero .btn{width:100%;min-height:48px}
+/* 달력 */
+.mmon{display:flex;align-items:center;gap:2px;margin:0 0 6px -10px}.mmon h2{margin:0;font-size:18px}.mmon .btn.sm{margin-left:auto}
+.mcal{padding-bottom:64px}.mcal .phcal{padding:6px 6px 12px}.mcal .phgrid{border:0}.mcal .phw,.mcal .phc{border:0}
+.mcal .phdow{background:none}.mcal .phdow span{padding:6px 0;border:0;background:none;text-align:center;font-size:13px;color:var(--text-2)}
+.mcal .phd{height:52px;padding:4px 0 0;gap:4px;align-items:center;border-radius:10px;box-shadow:none;outline-offset:-2px}
+.mcal .phd .n{display:grid;place-items:center;width:30px;height:30px;padding:0;border-radius:50%;background:none;font-size:16px;font-weight:600;color:inherit}
+.mcal .phd.sun .n{color:var(--danger)}.mcal .phd.sat .n{color:var(--accent)}.mcal .phd.out{opacity:.42}
+.mcal .phd.on{background:var(--accent-soft)}.mcal .phd.now .n{background:var(--accent-fill);color:var(--on-accent)}
+.mdots{display:flex;gap:3px;height:7px}.mdots .phk,.mrow .phk,.mcal .wlegend .phk{flex:none;width:7px;height:7px;margin:0;border:0;border-radius:50%}.mrow .phk{width:10px;height:10px}
+.mcal .phk.ev{background:var(--accent-fill)}.mcal .phk.ms{background:var(--text)}.mcal .phk.due{background:var(--g-late)}
+.mcal .wlegend{justify-content:center;margin:8px 0 0;font-size:13px}.mcal .wlegend span{display:inline-flex;align-items:center;gap:6px}
+.mfab{position:fixed;right:16px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:6;min-height:48px;padding:0 20px;border-radius:var(--r-pill);box-shadow:var(--shadow-mid)}
+/* 채팅 */
+.mchat{display:flex;flex-direction:column;margin:0 -16px calc(-86px - env(safe-area-inset-bottom));padding:0 16px}
+.mchips{display:flex;flex:none;gap:8px;margin:0 -16px;padding:2px 16px 10px;overflow-x:auto;scrollbar-width:none}
+.mchips button{display:inline-flex;align-items:center;gap:6px;flex:none;min-height:44px;padding:0 16px;border:1px solid var(--ctl-border);border-radius:var(--r-pill);background:var(--surface);color:var(--text);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.mchips button.on{border-color:var(--accent-fill);background:var(--accent-fill);color:var(--on-accent)}
+.mroom{flex:none;margin:0 0 8px;font-size:15px;font-weight:600;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mchat .chatbox{flex:1;height:auto;min-height:0;margin:0 -16px;padding:4px 16px 8px;border:0;border-radius:0;background:none;overscroll-behavior:contain}
+.mchat .msg .h{font-size:13px}.mchat .msg .mrole{display:none}.mchat .msg .b{word-break:keep-all;overflow-wrap:anywhere;padding:10px 14px;border-radius:4px 14px 14px;font-size:16px;max-width:86%}
+.mchat .msg.me{text-align:right}.mchat .msg.me .h b{display:none}.mchat .msg.me .b{border-color:var(--accent-fill);border-radius:14px 4px 14px 14px;background:var(--accent-fill);color:var(--on-accent);text-align:left}
+.mchat .msg.sys{text-align:center}.mchat .msg.sys .h{display:none}.mchat .msg.sys .b{padding:4px 12px;border:0;font-size:13.5px}
+.mchat .msg .h .mdec{display:none}
+.msay{display:flex;flex:none;align-items:flex-end;gap:8px;padding:8px 0 10px}.msay textarea{flex:1;min-width:0;min-height:46px;max-height:120px;padding:10px 18px;border-radius:23px;resize:none;line-height:1.5}
+.msay .btn{flex:none;width:46px;height:46px;min-height:46px;padding:0;border-radius:50%}
+/* AI 제안 승인 */
+.mai .aiband{margin:0;padding:0;border:0;background:none}.mai .aiband>summary{display:none}.mai .aiprop{padding:14px}.mai .aiprop .btn{flex:1;min-height:46px}
+/* PC 전용 안내 · 다른 화면 목록 */
+.mpc{margin-top:22px}.mpc summary{display:flex;align-items:center;gap:4px;min-height:44px;cursor:pointer;font-size:15px;font-weight:600;color:var(--text-2)}
+.mpconly{padding-top:44px;text-align:center}.mpconly>.i{width:44px;height:44px;color:var(--accent)}.mpconly h2{margin:12px 0 6px;font-size:20px}.mpconly>p{margin:0 8px 22px;color:var(--text-2)}.mpconly .card{margin-bottom:18px;text-align:left}.mpconly .mwide+.mwide{margin-top:10px}
+
+/* 기존 화면을 그대로 쓰는 곳 */
+@media(max-width:860px){
+  body.mb .page-head{display:none}
+  /* 피드백: 목록 → 내용 */
+  body.mb .fbtwo:not(.open)>#fbbody,body.mb .fbtwo.open>:not(#fbbody){display:none}
+  /* 작업: 상태 다섯 칸을 두 줄(이름·개수)로 한 화면에 */
+  body.mb .kseg button{flex-direction:column;gap:0;min-height:52px;padding:6px 2px;font-size:13.5px}body.mb .kseg .kn{font-size:16px;font-weight:700}
+  body.mb .kcol{padding:0;border:0;background:none;min-height:0}body.mb .task{padding:14px 16px;font-size:16px}body.mb .task .btn{min-height:44px}
+}
+body.mbl .wline{display:none}
+body.mbl .taskbar{padding:0;border:0;background:none;box-shadow:none}body.mbl .taskbar .seg{display:grid;grid-auto-flow:column;width:100%}body.mbl .taskbar .seg button{padding:6px 4px;min-height:44px}
+body.mbl .tasks-add{padding-bottom:64px}
+.mpc[open] summary .i{transform:rotate(180deg)}
+body.mbl .tfilt{flex-wrap:nowrap!important}body.mbl .tfilt select{flex:1 1 0;min-width:0}
+/* 보고: 칸 셋과 큰 버튼 둘. 날짜는 [팀 보고]이거나 오늘이 아닐 때만 */
+body.mbl .repdate.me.now{display:none!important}body.mbl .repdate>.seg{display:grid;grid-template-columns:1fr auto 1fr;width:100%}body.mbl .repdate>.seg button{min-height:44px}
+body.mbl .rpane[data-guide="report-team"]{padding:0;border:0;background:none;box-shadow:none}
+body.mbl .rpane.on{display:flex;flex-direction:column}
+body.mbl .repme{padding:0;border:0;background:none;box-shadow:none}body.mbl .repme .rephead{order:9;margin-top:10px}body.mbl .repme .rephead h2{display:none}body.mbl .repme .rephead .btn{width:100%;min-height:48px;font-size:16px}
+body.mbl .repme textarea{min-height:92px;background:var(--surface)}body.mbl .repme .repgo .btn{width:100%;min-height:48px;margin:0}
+body.mbl .repme label{font-size:16px;font-weight:600;color:var(--text)}body.mbl .rseg button,body.mbl .fbseg button{min-height:44px}
+body.mbl .kcol>a{display:flex;align-items:center;min-height:44px}
+/* 목록에서는 마지막에 본 피드백을 표시하지 않는다(고르면 바로 내용으로 넘어감) */
+@media(max-width:860px){body.mb .fbtwo:not(.open) .hb-row.on{background:none;color:var(--text);font-weight:400}body.mb .fbtwo:not(.open) .hb-row.on .t{color:var(--text)}body.mb .fbtwo .hb-row .t{font-size:16px;font-weight:600}}
+body.mbl #ac_del{min-height:44px;color:var(--text-2);font-weight:500}
+body.mbl .repme .mnote{order:10}
+/* 보고: [내 보고 | 팀 보고]를 맨 위에 두어, 바꿔도 자리가 움직이지 않게 */
+body.mbl #main:has(>.repdate){display:flex;flex-direction:column}body.mbl #main>.rseg{order:-1}

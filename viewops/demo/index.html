@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>뷰옵스 체험판</title>
+<meta name="description" content="뷰옵스의 화면을 더미 자료로 직접 사용해 볼 수 있는 체험판입니다.">
+<link rel="icon" type="image/png" href="static/logo-32.png">
+<link rel="stylesheet" href="static/fonts/wanted/WantedSansVariable.css">
+<style>
+:root{--bg:#f2f3f5;--bar:#fff;--text:#1a1a1a;--text-2:#5c5c5c;--border:#d9dbdf;--ctl:#fff;--focus:#285388;--accent:#285388;--on:#fff}
+:root[data-theme=dark]{--bg:#141414;--bar:#1f1f1f;--text:#ededed;--text-2:#b0b0b0;--border:#3a3a3a;--ctl:#2a2a2a;--focus:#83b2ed;--accent:#4e709a;--on:#fff;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;height:100dvh;background:var(--bg);color:var(--text);font:14px/1.4 "Wanted Sans Variable",system-ui,sans-serif}
+.bar{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;padding:8px 16px;background:var(--bar);border-bottom:1px solid var(--border)}
+.bar b{font-size:15px}
+.bar p{margin:0;color:var(--text-2);flex:1 1 240px;min-width:0}
+.bar label{display:flex;align-items:center;gap:8px;white-space:nowrap}
+select,button,.back{font:inherit;color:inherit;min-height:32px;padding:4px 12px;border:1px solid var(--border);border-radius:6px;background:var(--ctl);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+select{padding-right:8px}
+:is(select,button,.back):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:6px;overflow:hidden}
+.seg button{border:0;border-radius:0}
+.seg button:focus-visible{outline-offset:-2px}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--on)}
+main{flex:1;min-height:0;display:flex;justify-content:center;align-items:center}
+iframe{border:0;width:100%;height:100%;background:var(--bg)}
+main.phone{padding:16px}
+main.phone iframe{width:390px;height:min(100%,844px);border:1px solid var(--border);border-radius:24px;box-shadow:0 8px 32px rgb(0 0 0/.18)}
+@media(max-width:860px){.bar{padding:8px 12px;gap:8px}.bar p,.seg{display:none}.bar b{flex:1}select,button,.back{min-height:40px}.bar label span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media(max-width:420px){.bar b{font-size:14px}select{max-width:132px}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <b>뷰옵스 체험판</b>
+  <p>더미 자료로 동작합니다. 변경한 내용은 서버로 전송되지 않으며 창을 닫으면 삭제됩니다.</p>
+  <label><span>사용자</span><select id="as"></select></label>
+  <div class="seg" role="group" aria-label="화면 크기"><button type="button" id="pc" aria-pressed="true">PC</button><button type="button" id="ph" aria-pressed="false">휴대폰</button></div>
+  <button type="button" id="reset">초기화</button>
+  <a class="back" id="back" href="../">문서</a>
+</header>
+<main id="m"><iframe id="f" title="뷰옵스 화면" allow="fullscreen; clipboard-write" src="app.html#today"></iframe></main>
+<script src="who.js"></script>
+<script>
+const $=i=>document.getElementById(i),f=$("f"),send=x=>f.contentWindow.postMessage(x,"*");
+$("as").innerHTML=VH_WHO.map(w=>`<option value="${w.id}">${w.role} · ${w.name}</option>`).join("");$("as").value="2";
+$("as").onchange=()=>send({trial:"as",id:+$("as").value});
+$("reset").onclick=()=>send({trial:"reset"});
+const size=p=>{send({trial:"phone",on:p});$("m").classList.toggle("phone",p);$("ph").setAttribute("aria-pressed",p);$("pc").setAttribute("aria-pressed",!p)};
+$("pc").onclick=()=>size(false);$("ph").onclick=()=>size(true);
+addEventListener("message",e=>{if(e.source!==f.contentWindow||!e.data||e.data.trial!=="now")return;if(e.data.id)$("as").value=String(e.data.id);document.documentElement.dataset.theme=e.data.dark?"dark":"light";if(e.data.start)send({trial:"phone",on:$("m").classList.contains("phone")})});
+</script>
+</body>
+</html>
